@@ -156,7 +156,7 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
           >
             {copy.add}
           </button>
-          <button type="button" className="pill" aria-disabled={count === 0} onClick={() => setCount(0)}>
+          <button type="button" className="pill fundraising-reset" aria-disabled={count === 0} onClick={() => setCount(0)}>
             {copy.reset}
           </button>
         </div>

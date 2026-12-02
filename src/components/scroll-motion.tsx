@@ -20,6 +20,12 @@ export function ScrollMotion() {
         const bounded = Math.max(0, Math.min(1, progress));
         const offset = (hero ? bounded : bounded * 2 - 1) * strength * 100;
         scene.style.setProperty("--scroll-offset", `${offset}%`);
+
+        if (scene.dataset.scrollMotion === "project") {
+          const distance = Math.abs(top + height - viewport * .85);
+          const proximity = Math.max(0, 1 - distance / (viewport * .35));
+          scene.style.setProperty("--project-stretch", String(1 + .26 * proximity ** 2));
+        }
       }
     }
 
@@ -34,7 +40,10 @@ export function ScrollMotion() {
       }
       if (frame !== undefined) cancelAnimationFrame(frame);
       frame = undefined;
-      for (const scene of scenes) scene.style.removeProperty("--scroll-offset");
+      for (const scene of scenes) {
+        scene.style.removeProperty("--scroll-offset");
+        scene.style.removeProperty("--project-stretch");
+      }
     }
 
     applyPreference();
@@ -47,7 +56,10 @@ export function ScrollMotion() {
       window.removeEventListener("resize", schedule);
       preference.removeEventListener("change", applyPreference);
       if (frame !== undefined) cancelAnimationFrame(frame);
-      for (const scene of scenes) scene.style.removeProperty("--scroll-offset");
+      for (const scene of scenes) {
+        scene.style.removeProperty("--scroll-offset");
+        scene.style.removeProperty("--project-stretch");
+      }
     };
   }, []);
 
