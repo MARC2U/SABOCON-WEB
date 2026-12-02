@@ -1,4 +1,6 @@
-import type { ComponentPropsWithoutRef } from "react";
+"use client";
+
+import type { ComponentPropsWithoutRef, MouseEvent } from "react";
 import { siteUrl, type Locale } from "@/content/site";
 
 const newWindowLabels: Record<Locale, string> = {
@@ -24,12 +26,20 @@ function isExternalWebLink(href: string) {
   }
 }
 
-export function ExternalLink({ href, locale, children, ...props }: LinkProps) {
-  if (!isExternalWebLink(href)) return <a {...props} href={href}>{children}</a>;
+export function ExternalLink({ href, locale, children, onClick, ...props }: LinkProps) {
+  if (!isExternalWebLink(href)) return <a {...props} href={href} onClick={onClick}>{children}</a>;
+
+  function openPopup(event: MouseEvent<HTMLAnchorElement>) {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+
+    event.preventDefault();
+    window.open(event.currentTarget.href, "_blank", "popup,width=1080,height=800,noopener,noreferrer");
+  }
 
   const label = newWindowLabels[locale];
   return (
-    <a {...props} href={href} target="_blank" rel="noopener noreferrer" title={label}>
+    <a {...props} href={href} target="_blank" rel="noopener noreferrer" title={label} onClick={openPopup}>
       {children}<span className="sr-only"> ({label})</span>
     </a>
   );

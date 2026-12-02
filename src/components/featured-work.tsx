@@ -1,12 +1,13 @@
 import { FundraisingDemo } from "./fundraising-demo";
 import { CmsImage } from "./cms-image";
+import { ExternalLink } from "./external-link";
 import { featuredProjects } from "@/content/featured-projects";
 import type { Locale } from "@/content/site";
 
 export const projectLabels = {
-  en: { details: "Project details", visit: "Visit project", title: "Selected projects", all: "All projects", contact: "Discuss a similar project", work: "SABOCON’s contribution" },
-  de: { details: "Mehr zum Projekt", visit: "Projektwebsite öffnen", title: "Ausgewählte Projekte", all: "Alle Projekte", contact: "Ein ähnliches Projekt besprechen", work: "Der Beitrag von SABOCON" },
-  fr: { details: "En savoir plus", visit: "Voir le site du projet", title: "Projets sélectionnés", all: "Tous les projets", contact: "Discuter d’un projet similaire", work: "La contribution de SABOCON" },
+  en: { details: "Project details", visit: "Visit project", title: "Selected projects", all: "More projects", contact: "Discuss a similar project", work: "SABOCON’s contribution" },
+  de: { details: "Mehr zum Projekt", visit: "Projektwebsite öffnen", title: "Ausgewählte Projekte", all: "Weitere Projekte", contact: "Ein ähnliches Projekt besprechen", work: "Der Beitrag von SABOCON" },
+  fr: { details: "En savoir plus", visit: "Voir le site du projet", title: "Projets sélectionnés", all: "Autres projets", contact: "Discuter d’un projet similaire", work: "La contribution de SABOCON" },
 };
 
 export function FeaturedWork({ locale }: { locale: Locale }) {
@@ -18,7 +19,7 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
         <a className="pill" href={`/${locale}/projects`}>{labels.all} <span aria-hidden="true">→</span></a>
       </div>
       <div className="featured-projects">
-        {featuredProjects.map(({ slug, name, image, line, description }, index) => (
+        {featuredProjects.map(({ slug, name, image, line, description, url }, index) => (
           <article key={slug} className={index === 0 ? "featured-project-lead" : undefined}>
             <a className="featured-project" href={`/${locale}/projects/${slug}`}>
               <div className="featured-project-art" data-scroll-motion="project">
@@ -38,6 +39,11 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
               <summary>{labels.details}<span aria-hidden="true" /></summary>
               <p>{description[locale]}</p>
             </details>
+            {url && (
+              <ExternalLink className="plain-link" href={url} locale={locale}>
+                {labels.visit} <span aria-hidden="true">↗</span>
+              </ExternalLink>
+            )}
           </article>
         ))}
       </div>
