@@ -978,3 +978,132 @@ h1, h2, h3, h4, h5, h6 {
     justify-self: start;
   }
 }
+
+.fundraising-service {
+  width: min(91.4%, 1320px);
+  margin-inline: auto;
+  padding-block: clamp(32px, 5vw, 72px) clamp(72px, 8vw, 128px);
+}
+
+.fundraising-service-intro {
+  margin-block: clamp(44px, 7vw, 98px);
+}
+
+.fundraising-service h1 {
+  max-width: 20ch;
+  font-size: clamp(28px, 7vw, 100px);
+  line-height: 1;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.fundraising-service h2 {
+  font-size: clamp(27px, 4vw, 54px);
+  line-height: 1.05;
+  margin-bottom: clamp(24px, 4vw, 50px);
+}
+
+.fundraising-service h3 {
+  font-size: clamp(20px, 2.4vw, 31px);
+  line-height: 1.15;
+}
+
+.fundraising-service p {
+  max-width: 59ch;
+  line-height: 1.55;
+  margin-block: 12px 18px;
+}
+
+.fundraising-service-intro p {
+  font-size: clamp(17px, 1.7vw, 22px);
+  margin-block: 22px 26px;
+}
+
+.fundraising-service-section {
+  margin-bottom: clamp(60px, 8vw, 120px);
+  padding-top: clamp(30px, 4vw, 62px);
+  border-top: 1px solid #b6b1a7;
+}
+
+.fundraising-service-benefits,
+.fundraising-service-examples {
+  display: grid;
+  gap: clamp(26px, 4vw, 60px);
+}
+
+.fundraising-service-benefits {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fundraising-service-examples {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fundraising-service-examples .cms-image {
+  margin-bottom: 20px;
+}
+
+.fundraising-service-examples .plain-link,
+.fundraising-service-home-link {
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.fundraising-service-home-link {
+  margin-top: 24px;
+}
+
+.fundraising-service-contact {
+  border-radius: var(--art-radius);
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(24px, 5vw, 72px);
+}
+
+.fundraising-service-contact h2 {
+  margin-bottom: 16px;
+}
+
+.fundraising-service-contact .pill:focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (max-width: 720px) {
+  .fundraising-service-benefits,
+  .fundraising-service-examples {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-art {
+  display: block;
+}
+
+.service h3 a:hover,
+.service-detail h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.service-detail-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.service-detail-intro h1 {
+  font-size: clamp(28px, 5.2vw, 78px);
+}
+
+.service-detail li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .service-detail-intro {
+    grid-template-columns: 1fr;
+  }
+}

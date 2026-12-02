@@ -1,3 +1,6 @@
+import { getServicePath } from "@/content/service-pages";
+import { fundraisingService } from "@/content/fundraising-service";
+import { fundraisingServicePath } from "@/content/site";
 import Image from "next/image";
 import { HeroMotion } from "./hero-motion";
 import { ExternalLink } from "@/components/external-link";
@@ -10,7 +13,36 @@ type Props={locale:Locale};
 function Lines({text}:{text:string}) {return <>{text.split("|").map((line,i)=><span key={i}>{i>0&&<br/>}{line}{i < text.split("|").length - 1 ? " " : ""}</span>)}<span className="orange-dot" aria-hidden="true">.</span></>;}
 export function Hero({locale,settings}:Props & {settings?:Homepage|null}) { const c=content(locale); const hero=settings?.hero?.[locale] || c.hero; return <section className="hero" aria-labelledby="hero-title"><div className="hero-content"><p className="hero-kicker"><Lines text={t(locale,"CREATIVE TECHNOLOGY|HUMAN PERSPECTIVE","KREATIVE TECHNOLOGIE|MENSCHLICHE PERSPEKTIVE")}/></p><h1 id="hero-title"><Lines text={t(locale,"Hey,|we’re|SABOCON","Hey,|wir sind|SABOCON")}/></h1><div className="hero-copy">{hero.slice(0,3).map(text=><p key={text}>{text}</p>)}<p className="hero-invitation">{hero[3]}</p></div><div className="actions"><a className="pill" href="#kontakt">{t(locale,"LET’S TALK","LASS UNS REDEN")} <span aria-hidden="true">→</span></a><a className="plain-link" href="#work">{t(locale,"OUR WORK","UNSERE PROJEKTE")} <span aria-hidden="true">→</span></a></div></div><HeroMotion><Image src="/visuals/hero-collage.webp" fill preload sizes="(max-width: 640px) 100vw, (max-width: 1600px) 54vw, 864px" alt={t(locale,"Black-and-white portrait with orange glasses and architecture collage","Schwarzweiß-Porträt mit orangefarbener Brille und Architekturcollage")} className="hero-collage"/><aside className="hero-notes"><p>{t(locale,"IDEAS","IDEEN")}<br/>{t(locale,"PEOPLE","MENSCHEN")}<br/>{t(locale,"TECHNOLOGY","TECHNOLOGIE")}<br/>{t(locale,"IMPACT","WIRKUNG")}</p><p>{t(locale,"FRANKFURT REGION","RAUM FRANKFURT")}<br/>DREIEICH<br/>{t(locale,"GERMANY","DEUTSCHLAND")}</p><span aria-hidden="true">↓</span></aside></HeroMotion></section>; }
 export function Positioning({locale,settings}:Props & {settings?:Homepage|null}) {return <section id="positionierung" className="belief" aria-labelledby="position-title"><div><p className="eyebrow">— {t(locale,"OUR BELIEF","UNSERE HALTUNG")}</p><h2 id="position-title"><Lines text={t(locale,"GOOD IDEAS|CHANGE|EVERYTHING","GUTE IDEEN|VERÄNDERN|ALLES")}/></h2></div><div className="belief-copy"><p>{settings?.belief?.[locale] || t(locale,"We combine creative thinking, intelligent technology and human experience to build brands, digital products and systems that make a difference.","Wir verbinden kreatives Denken, intelligente Technologie und menschliche Erfahrung. So entstehen Marken, digitale Produkte und Systeme, die etwas bewegen.")}</p><a className="plain-link" href="#prozess">{t(locale,"OUR STORY","UNSERE GESCHICHTE")} <span aria-hidden="true">→</span></a></div><span className="belief-art"><Image src="/visuals/belief-moon.webp" alt="" fill sizes="(max-width: 640px) 115px, (max-width: 1600px) 18vw, 288px" /></span></section>;}
-export function Services({locale}:Props){return <section id="leistungen" className="section-block services" aria-labelledby="services-title"><div className="section-bar"><h2 id="services-title" className="eyebrow">— {t(locale,"WHAT WE DO","UNSERE LEISTUNGEN")}</h2><a href="#service-grid" className="plain-link">{t(locale,"ALL SERVICES","ALLE LEISTUNGEN")} <span aria-hidden="true">→</span></a></div><div className="services-grid" id="service-grid">{content(locale).services.map(service=><article className="service" key={service.title}><div className="service-art"><Image src={service.image} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1600px) 18vw, 280px" /></div><h3>{service.title}</h3><ul>{service.items.map(item=><li key={item}>{item}</li>)}</ul><a className="service-arrow" href="#kontakt" aria-label={`${service.title}: ${t(locale,"get in touch","Kontakt aufnehmen")}`}>→</a></article>)}</div></section>;}
+export function Services({ locale }: Props) {
+  const detailsLabel = { de: "Leistung entdecken", en: "Explore service", fr: "Découvrir le service" }[locale];
+  return (
+    <section id="leistungen" className="section-block services" aria-labelledby="services-title">
+      <div className="section-bar">
+        <h2 id="services-title" className="eyebrow">— {t(locale, "WHAT WE DO", "UNSERE LEISTUNGEN")}</h2>
+        <a href="#service-grid" className="plain-link">{t(locale, "ALL SERVICES", "ALLE LEISTUNGEN")} <span aria-hidden="true">→</span></a>
+      </div>
+      <div className="services-grid" id="service-grid">
+        {content(locale).services.map((service) => {
+          const href = `/${locale}${getServicePath(service.slug)}`;
+          return (
+            <article className="service" key={service.slug}>
+              <a className="service-art" href={href} tabIndex={-1} aria-hidden="true">
+                <Image src={service.image} alt="" fill sizes="(max-width: 640px) 45vw, (max-width: 1600px) 18vw, 280px" />
+              </a>
+              <h3><a href={href}>{service.title}</a></h3>
+              <ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              <a className="service-arrow" href={href} aria-label={`${detailsLabel}: ${service.title}`}>→</a>
+            </article>
+          );
+        })}
+      </div>
+      <a className="plain-link fundraising-service-home-link" href={`/${locale}${fundraisingServicePath}`}>
+        {fundraisingService[locale].title} <span aria-hidden="true">→</span>
+      </a>
+    </section>
+  );
+}
+
 export function Thinking({locale,posts=[]}:Props & {posts?:Post[]}){const available=posts.filter(p=>p.title[locale]&&p.body?.[locale]?.length).slice(0,4);return <section id="thinking" className="section-block thinking" aria-labelledby="thinking-title"><div><p className="eyebrow">— {t(locale,"THINKING / INSIGHTS","GEDANKEN / IMPULSE")}</p><h2 id="thinking-title"><Lines text={t(locale,"IDEAS.|PERSPECTIVES.|REAL TALK","IDEEN.|PERSPEKTIVEN.|KLARTEXT")}/></h2><a className="plain-link" href={`/${locale}/blog`}>{t(locale,"EXPLORE TOPICS","THEMEN ENTDECKEN")} <span aria-hidden="true">→</span></a></div>{available.length?<BlogCards posts={available} locale={locale}/>:<div className="insights-grid" id="insight-grid">{content(locale).insights.map(item=><article key={item.title}><ReferenceArt crop={item.crop}/><h3>{item.title}</h3><details><summary>{t(locale,"Topic preview","Themenvorschau")} <span aria-hidden="true">→</span></summary><p>{item.body}</p></details></article>)}</div>}</section>;}
 export function Process({locale}:Props){return <section id="prozess" className="section-block process" aria-labelledby="process-title"><div><p className="eyebrow">— {t(locale,"HOW WE WORK","SO ARBEITEN WIR")}</p><BrandMark className="process-mark"/><h2 id="process-title"><Lines text={t(locale,"THINK.|CREATE.|BUILD.|EVOLVE","DENKEN.|GESTALTEN.|UMSETZEN.|ENTWICKELN")}/></h2></div><ol className="process-grid">{content(locale).steps.map(([title,text],i)=><li key={title}><span className="step-number" aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>;}
 export function Contact({locale}:Props){return <section id="kontakt" className="contact" aria-labelledby="contact-title"><div className="contact-art" data-scroll-motion="">

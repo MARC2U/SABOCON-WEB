@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { ExternalLink } from "./external-link";
 import { treedonatorUrl } from "@/content/featured-projects";
-import type { Locale } from "@/content/site";
+import { fundraisingServicePath, type Locale } from "@/content/site";
+import { fundraisingService } from "@/content/fundraising-service";
 
 const starterOrnaments = [[79, 29, "light"], [68, 61, "light"], [82, 65, "orange"]] as const;
 const ornaments = [[75, 20], [70, 32], [80, 46], [73, 52], [66, 75], [85, 77]] as const;
@@ -164,6 +165,7 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
           <li><ExternalLink className="pill" href="https://www.xmsdonate.de/" locale={locale}>{copy.product} ↗</ExternalLink></li>
           <li><ExternalLink className="pill" href="https://xms.sabocon.com/" locale={locale}>{copy.demo} ↗</ExternalLink></li>
           <li><ExternalLink className="pill" href="https://monikahaus.xmsdonate.de/" locale={locale}>{copy.example} ↗</ExternalLink></li>
+          <li><a className="pill" href={`/${locale}${fundraisingServicePath}`}>{fundraisingService[locale].title} <span aria-hidden="true">→</span></a></li>
           <li><a className="pill" href="#kontakt">{copy.contact} <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>

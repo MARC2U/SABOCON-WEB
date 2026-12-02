@@ -5,7 +5,8 @@ import { CmsImage } from "@/components/cms-image";
 import { ExternalLink } from "@/components/external-link";
 import { projectLabels } from "@/components/featured-work";
 import { featuredProjects } from "@/content/featured-projects";
-import { company, locales, translate, type Locale } from "@/content/site";
+import { fundraisingService } from "@/content/fundraising-service";
+import { company, fundraisingServicePath, locales, translate, type Locale } from "@/content/site";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 export const dynamicParams = false;
@@ -43,6 +44,9 @@ export default async function ProjectCaseStudy({ params }: Props) {
         <p>{project.description[locale]}</p>
         {project.url && (
           <p><ExternalLink href={project.url} locale={locale}>{labels.visit} <span aria-hidden="true">↗</span></ExternalLink></p>
+        )}
+        {slug === "treedonator" && (
+          <p><a href={`/${locale}${fundraisingServicePath}`}>{fundraisingService[locale].title}</a></p>
         )}
         <section aria-labelledby="case-contact">
           <h2 id="case-contact">{labels.contact}</h2>

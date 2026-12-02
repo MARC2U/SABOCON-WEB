@@ -3,11 +3,11 @@ import french from "./fr.json";
 // Confirmed: opening line, project names, supplied logo assets. All other copy is an editorial proposal.
 export const hero = { opening: "Hey, we’re SABOCON.", paragraphs: ["We’re a creative technology, graphic design and branding agency based in Frankfurt, Germany.", "A team of designers, technologists, musicians and futurists – rooted in narrative and driven by collaboration.", "We create digital products, brands and experiences that connect. From visualidentities to websites, apps, motion design, events and interactive installations.", "💡 If you’re looking for smart ideas and bold design, we’d love to hear from you."], isDraft: false };
 export const services = [
- { title: "Strategy & Brand", items: ["Beratung", "Markenstrategie", "Corporate Identity", "Design", "Kommunikation"], image: "/visuals/strategy-brand.webp" },
- { title: "Digital Experiences", items: ["Websites", "Headless CMS", "UX/UI", "E-Commerce", "Digitale Anwendungen"], image: "/visuals/digital-experiences.webp" },
- { title: "AI & Intelligent Systems", items: ["KI-Integration", "Automatisierung", "Workflows", "Wissenssysteme", "Prozessoptimierung"], image: "/visuals/ai-systems.webp" },
- { title: "Content & Communication", items: ["Social Media", "Kampagnen", "Content", "SEO & GEO", "LLM-Optimierung"], image: "/visuals/content-communication.webp" },
- { title: "Sound & Experience", items: ["SABOCON SOUND SCOUTS", "Audio Branding", "Sonic Logos", "Musikproduktion", "Sounddesign"], image: "/visuals/sound-experience.webp" }
+ { slug: "brand-strategy", title: "Strategy & Brand", items: ["Beratung", "Markenstrategie", "Corporate Identity", "Design", "Kommunikation"], image: "/visuals/strategy-brand.webp" },
+ { slug: "web-design-and-applications", title: "Digital Experiences", items: ["Websites", "Headless CMS", "UX/UI", "E-Commerce", "Digitale Anwendungen"], image: "/visuals/digital-experiences.webp" },
+ { slug: "ai-and-automation", title: "AI & Intelligent Systems", items: ["KI-Integration", "Automatisierung", "Workflows", "Wissenssysteme", "Prozessoptimierung"], image: "/visuals/ai-systems.webp" },
+ { slug: "content-and-communication", title: "Content & Communication", items: ["Social Media", "Kampagnen", "Content", "SEO & GEO", "LLM-Optimierung"], image: "/visuals/content-communication.webp" },
+ { slug: "sonic-branding", title: "Sound & Experience", items: ["SABOCON SOUND SCOUTS", "Audio Branding", "Sonic Logos", "Musikproduktion", "Sounddesign"], image: "/visuals/sound-experience.webp" }
 ];
 export const projects = [
  { name: "Rieger-Hofmann", categories: ["Websites", "Brands", "Systems"], crop: [234, 1136, 187, 120] },
@@ -41,6 +41,7 @@ export const steps = [["Verstehen", "Ziele, Menschen, Möglichkeiten"], ["Konzip
 export type Locale = "en" | "de" | "fr";
 export const locales: Locale[] = ["en", "de", "fr"];
 export const company = { name: "SABOCON GmbH", email: "contact@sabocon.com", personalEmail: "marc.w@sabocon.com", phone: "+49 6103 984937", mobile: "+49 171 3144784", street: "Alte Bogengasse 25", postalCode: "63303", city: "Dreieich", country: "Germany", register: "HRB 34388", court: "Amtsgericht Offenbach", vat: "DE204691339", director: "Marc Werner", booking: "https://calendly.com/sabocon/15minsabocon", review: "https://g.page/r/CWfaPVPT0USgEBM/review" };
+export const fundraisingServicePath = "/services/interactive-fundraising";
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.sabocon.com").replace(/\/$/, "");
 export const isPublished = process.env.PUBLISH_SITE === "true";
 export const translate = (locale: Locale, en: string, de: string) => locale === "fr" ? (french as Record<string,string>)[en] || en : locale === "en" ? en : de;
