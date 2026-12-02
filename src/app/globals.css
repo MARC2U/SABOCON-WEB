@@ -1107,3 +1107,59 @@ h1, h2, h3, h4, h5, h6 {
     grid-template-columns: 1fr;
   }
 }
+
+.interaction-sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.interaction-sound-toggle[aria-pressed="true"] {
+  background: var(--orange);
+}
+
+.interaction-sound-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 380px) {
+  .header-controls {
+    gap: 5px;
+  }
+
+  .interaction-sound-toggle {
+    width: 32px;
+    min-height: 32px;
+    padding: 4px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-text-motion] {
+    --text-motion-ink: var(--ink);
+    --text-motion-accent: #a6380b;
+    translate: var(--text-shift-x, 0) var(--text-shift-y, 0);
+    transition: translate .24s ease-out;
+  }
+
+  :is(.belief, .featured-work) [data-text-motion] {
+    --text-motion-ink: var(--paper);
+    --text-motion-accent: #ff9a68;
+  }
+
+  @supports (background-clip: text) {
+    [data-text-motion][data-text-motion-active] {
+      background-image: radial-gradient(ellipse 96px 70px at var(--text-pointer-x) var(--text-pointer-y), var(--text-motion-accent), var(--text-motion-ink));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}

@@ -65,7 +65,7 @@ export function SoundExamples({ locale }: { locale: Locale }) {
       <div className="sound-example-intro">
         <div>
           <p className="eyebrow">SABOCON SOUND SCOUTS</p>
-          <h2 id="sound-title">{text.title}</h2>
+          <h2 id="sound-title" data-text-motion="">{text.title}</h2>
           <p>{text.services}</p>
           <a className="sound-contact" href="#kontakt">{text.contact} <span aria-hidden="true">→</span></a>
         </div>

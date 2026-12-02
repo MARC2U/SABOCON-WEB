@@ -15,7 +15,7 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
   return (
     <section id="work" className="work section-block featured-work" aria-labelledby="featured-title">
       <div className="work-top">
-        <h2 id="featured-title">{labels.title}</h2>
+        <h2 id="featured-title" data-text-motion="">{labels.title}</h2>
         <a className="pill" href={`/${locale}/projects`}>{labels.all} <span aria-hidden="true">→</span></a>
       </div>
       <div className="featured-projects">
@@ -36,7 +36,7 @@ export function FeaturedWork({ locale }: { locale: Locale }) {
               </div>
             </a>
             <details className="featured-project-details">
-              <summary>{labels.details}<span aria-hidden="true" /></summary>
+              <summary data-sound-cue="disclosure">{labels.details}<span aria-hidden="true" /></summary>
               <p>{description[locale]}</p>
             </details>
             {url && (

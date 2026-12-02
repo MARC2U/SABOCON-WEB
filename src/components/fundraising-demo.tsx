@@ -134,12 +134,12 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
     <section id="xmsdonate" className="fundraising" aria-labelledby="fundraising-title">
       <div className="fundraising-copy">
         <p className="eyebrow">XMSDONATE</p>
-        <h3 id="fundraising-title">{copy.title}</h3>
+        <h3 id="fundraising-title" data-text-motion="">{copy.title}</h3>
         <p>{copy.intro}</p>
         <p className="fundraising-notice" id="fundraising-notice">{copy.notice}</p>
         <div className="fundraising-themes" role="group" aria-label={copy.themeLabel}>
           {occasions.map((occasion) => (
-            <button key={occasion} type="button" aria-pressed={theme === occasion} onClick={() => setTheme(occasion)}>
+            <button key={occasion} type="button" aria-pressed={theme === occasion} data-sound-cue="select" onClick={() => setTheme(occasion)}>
               <span className="fundraising-theme-icon" aria-hidden="true">
                 <svg viewBox="0 0 32 32" focusable="false">{occasionIcons[occasion]}</svg>
               </span>
@@ -152,12 +152,13 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
             type="button"
             aria-describedby="fundraising-notice"
             aria-disabled={complete}
+            data-sound-cue="confirm"
             className="pill"
             onClick={() => setCount((previous) => Math.min(previous + 1, ornaments.length))}
           >
             {copy.add}
           </button>
-          <button type="button" className="pill fundraising-reset" aria-disabled={count === 0} onClick={() => setCount(0)}>
+          <button type="button" className="pill fundraising-reset" aria-disabled={count === 0} data-sound-cue="collapse" onClick={() => setCount(0)}>
             {copy.reset}
           </button>
         </div>
@@ -212,7 +213,7 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
         </p>
       </div>
       <details className="fundraising-details">
-        <summary>{copy.flexibility}</summary>
+        <summary data-sound-cue="disclosure">{copy.flexibility}</summary>
         <ul>{copy.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
         <div className="fundraising-gallery">
           {campaignMockups.map((mockup, index) => (

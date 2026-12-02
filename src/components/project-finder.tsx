@@ -74,10 +74,10 @@ export function ProjectFinder({ locale }: { locale: Locale }) {
   return (
     <section id="project-finder" className="section-block project-finder" aria-labelledby="finder-title">
       <div className="project-finder-controls">
-        <h2 id="finder-title">{text.title}</h2>
+        <h2 id="finder-title" data-text-motion="">{text.title}</h2>
         <div className="project-finder-options" role="group" aria-labelledby="finder-title">
           {choices.map(({ id }, index) => (
-            <button key={id} type="button" aria-pressed={selected === index} aria-controls="finder-result" onClick={() => setSelected(index)}>
+            <button key={id} type="button" aria-pressed={selected === index} aria-controls="finder-result" data-sound-cue="select" onClick={() => setSelected(index)}>
               {text.options[index]} <span aria-hidden="true">→</span>
             </button>
           ))}

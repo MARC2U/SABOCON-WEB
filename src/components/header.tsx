@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { InteractionSound } from "./interaction-sound";
 import { CookieNotice } from "./cookie-notice";
 import { BrandMark } from "./brand-mark";
 import { locales, translate as t, type Locale } from "@/content/site";
@@ -92,6 +93,7 @@ export function Header({
               </a>
             ))}
           </nav>
+          <InteractionSound locale={locale} />
           <button
             ref={toggle}
             type="button"
