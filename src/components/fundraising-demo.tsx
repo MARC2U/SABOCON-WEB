@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 import { ExternalLink } from "./external-link";
+import { treedonatorUrl } from "@/content/featured-projects";
 import type { Locale } from "@/content/site";
 
-const ornaments = [[49, 26], [41, 43], [59, 46], [34, 62], [52, 61], [65, 69]] as const;
+const starterOrnaments = [[79, 29, "light"], [68, 61, "light"], [82, 65, "orange"]] as const;
+const ornaments = [[75, 20], [70, 32], [80, 46], [73, 52], [66, 75], [85, 77]] as const;
 const occasions = ["christmas", "easter", "valentine"] as const;
 const occasionIcons = {
   christmas: (
@@ -31,7 +33,8 @@ const occasionIcons = {
 const campaignMockups = ["summer-halloween", "forest-gifts", "forest-harvest"] as const;
 
 const donation = 5;
-const goal = ornaments.length * donation;
+const initialAmount = 579;
+const goal = 8000;
 
 const translations = {
   en: {
@@ -42,10 +45,12 @@ const translations = {
     reset: "Reset demo",
     progress: "Demo fundraising progress",
     of: "of",
-    reached: "Demo goal reached.",
+    complete: "All test donations have been added.",
     themeLabel: "Choose an occasion",
     themes: { christmas: "Christmas", easter: "Easter", valentine: "Valentine’s Day" },
-    mockupAlt: { easter: "Easter eggs and butterflies in a spring meadow", valentine: "Red heart balloons on a faceted pink background" },
+    christmasAlt: "Children and a snowman in a snowy landscape with a Christmas tree.",
+    mockupAlt: { easter: "Orange and grey Easter eggs and butterflies in a spring meadow", valentine: "Orange and grey heart balloons on a faceted cream background" },
+    treePlanting: "For dedicated tree-planting campaigns:",
     galleryCaptions: ["Summer campaign with beach balls and Halloween campaign with pumpkins", "Tree-planting campaign and a campaign with floating gift boxes", "Tree-planting campaign and a grape harvest campaign"],
     flexibility: "Adapt it to your campaign",
     details: [
@@ -66,10 +71,12 @@ const translations = {
     reset: "Demo zurücksetzen",
     progress: "Spendenfortschritt der Demo",
     of: "von",
-    reached: "Demo-Ziel erreicht.",
+    complete: "Alle Testspenden wurden hinzugefügt.",
     themeLabel: "Spendenanlass wählen",
     themes: { christmas: "Weihnachten", easter: "Ostern", valentine: "Valentinstag" },
-    mockupAlt: { easter: "Bunte Ostereier und Schmetterlinge auf einer Frühlingswiese", valentine: "Rote Herzballons vor einem facettierten rosa Hintergrund" },
+    christmasAlt: "Kinder und ein Schneemann in einer Winterlandschaft mit Weihnachtsbaum.",
+    mockupAlt: { easter: "Orangefarbene und graue Ostereier und Schmetterlinge auf einer Frühlingswiese", valentine: "Orangefarbene und graue Herzballons vor einem facettierten cremefarbenen Hintergrund" },
+    treePlanting: "Für spezifische Baumpflanzaktionen:",
     galleryCaptions: ["Sommerkampagne mit Wasserbällen und Halloween-Kampagne mit Kürbissen", "Baumpflanzaktion und Kampagne mit schwebenden Geschenken", "Baumpflanzaktion und Kampagne zur Weinlese"],
     flexibility: "So lässt sich die Kampagne anpassen",
     details: [
@@ -90,10 +97,12 @@ const translations = {
     reset: "Réinitialiser la démo",
     progress: "Progression de la collecte fictive",
     of: "sur",
-    reached: "Objectif de la démo atteint.",
+    complete: "Tous les dons fictifs ont été ajoutés.",
     themeLabel: "Choisir une occasion",
     themes: { christmas: "Noël", easter: "Pâques", valentine: "Saint-Valentin" },
-    mockupAlt: { easter: "Œufs de Pâques et papillons dans une prairie printanière", valentine: "Ballons rouges en forme de cœur sur un fond rose à facettes" },
+    christmasAlt: "Des enfants et un bonhomme de neige dans un paysage enneigé avec un sapin de Noël.",
+    mockupAlt: { easter: "Œufs de Pâques orange et gris et papillons dans une prairie printanière", valentine: "Ballons orange et gris en forme de cœur sur un fond crème à facettes" },
+    treePlanting: "Pour des campagnes dédiées à la plantation d’arbres :",
     galleryCaptions: ["Campagne estivale avec des ballons de plage et campagne d’Halloween avec des citrouilles", "Campagne de plantation d’arbres et campagne avec des coffrets cadeaux flottants", "Campagne de plantation d’arbres et campagne sur les vendanges"],
     flexibility: "Adapter la plateforme à votre campagne",
     details: [
@@ -112,8 +121,8 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
   const [count, setCount] = useState(0);
   const [theme, setTheme] = useState<(typeof occasions)[number]>("christmas");
   const copy = translations[locale];
-  const amount = count * donation;
-  const complete = amount === goal;
+  const amount = initialAmount + count * donation;
+  const complete = count === ornaments.length;
   const currency = new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "EUR",
@@ -147,42 +156,57 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
           >
             {copy.add}
           </button>
-          <button type="button" className="fundraising-reset" aria-disabled={count === 0} onClick={() => setCount(0)}>
+          <button type="button" className="pill" aria-disabled={count === 0} onClick={() => setCount(0)}>
             {copy.reset}
           </button>
         </div>
         <ul className="fundraising-links" role="list">
-          <li><ExternalLink href="https://www.xmsdonate.de/" locale={locale}>{copy.product} ↗</ExternalLink></li>
-          <li><ExternalLink href="https://xms.sabocon.com/" locale={locale}>{copy.demo} ↗</ExternalLink></li>
-          <li><ExternalLink href="https://monikahaus.xmsdonate.de/" locale={locale}>{copy.example} ↗</ExternalLink></li>
+          <li><ExternalLink className="pill" href="https://www.xmsdonate.de/" locale={locale}>{copy.product} ↗</ExternalLink></li>
+          <li><ExternalLink className="pill" href="https://xms.sabocon.com/" locale={locale}>{copy.demo} ↗</ExternalLink></li>
+          <li><ExternalLink className="pill" href="https://monikahaus.xmsdonate.de/" locale={locale}>{copy.example} ↗</ExternalLink></li>
+          <li><a className="pill" href="#kontakt">{copy.contact} <span aria-hidden="true">→</span></a></li>
         </ul>
-        <a className="fundraising-contact" href="#kontakt">{copy.contact} <span aria-hidden="true">→</span></a>
       </div>
       <div className="fundraising-scene" data-theme={theme}>
         {theme === "christmas" ? (
-          <div className="fundraising-tree" aria-hidden="true">
-            <div className="fundraising-tree-grow" style={{ "--tree-scale": .85 + .15 * amount / goal } as CSSProperties}>
-              <span className="fundraising-tree-shape" />
+          <div className="fundraising-mockup">
+            <div className="fundraising-christmas-art">
+              <Image
+                src="/projects/xmsdonate/christmas.webp"
+                alt={copy.christmasAlt}
+                width={1774}
+                height={887}
+                sizes="(max-width: 700px) 90vw, 45vw"
+              />
+              {starterOrnaments.map(([x, y, colour]) => (
+                <span
+                  key={x}
+                  className="fundraising-ornament"
+                  data-starter={colour}
+                  aria-hidden="true"
+                  style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}
+                />
+              ))}
               {ornaments.slice(0, count).map(([x, y]) => (
-                <span key={x} className="fundraising-ornament" style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties} />
+                <span key={x} className="fundraising-ornament" aria-hidden="true" style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties} />
               ))}
             </div>
           </div>
         ) : (
           <div className="fundraising-mockup">
             <Image
-              src={`/projects/xmsdonate/${theme}.webp`}
+              src={`/projects/xmsdonate/${theme}-sabocon.webp`}
               alt={copy.mockupAlt[theme]}
-              width={1200}
-              height={1200}
-              sizes="(max-width: 700px) 90vw, 400px"
+              width={1774}
+              height={887}
+              sizes="(max-width: 700px) 90vw, 45vw"
             />
           </div>
         )}
         <progress className="fundraising-progress" value={amount} max={goal} aria-label={copy.progress} />
         <p className="fundraising-total" role="status">
           <strong>{currency.format(amount)}</strong> {copy.of} {currency.format(goal)}
-          {complete && <span className="sr-only">. {copy.reached}</span>}
+          {complete && <span className="sr-only">. {copy.complete}</span>}
         </p>
       </div>
       <details className="fundraising-details">
@@ -192,13 +216,20 @@ export function FundraisingDemo({ locale }: { locale: Locale }) {
           {campaignMockups.map((mockup, index) => (
             <figure key={mockup}>
               <Image
-                src={`/projects/xmsdonate/${mockup}.webp`}
+                src={`/projects/xmsdonate/${mockup}-sabocon.webp`}
                 alt=""
                 width={1440}
                 height={960}
                 sizes="(max-width: 700px) 90vw, 30vw"
               />
-              <figcaption>{copy.galleryCaptions[index]}</figcaption>
+              <figcaption>
+                {copy.galleryCaptions[index]}
+                {mockup !== "summer-halloween" && (
+                  <ExternalLink className="pill fundraising-tree-link" href={treedonatorUrl} locale={locale}>
+                    {copy.treePlanting} TREEDONATOR
+                  </ExternalLink>
+                )}
+              </figcaption>
             </figure>
           ))}
         </div>

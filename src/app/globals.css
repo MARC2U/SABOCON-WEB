@@ -302,13 +302,24 @@ h1, h2, h3, h4, h5, h6 {
   outline-color: var(--paper);
 }
 
-.hero-visual {
+.sabocon-site {
+  --art-radius: clamp(12px, 1.4vw, 22px);
+}
+
+:where(.hero-visual, .belief-art, .service-art, .contact-art, .clients-teaser-art,
+  .cms-image, .reference-art, .collage) {
+  border-radius: var(--art-radius);
   overflow: hidden;
 }
 
-.featured-project .cms-image,
-.clients-teaser-art {
-  overflow: hidden;
+:where(.social-consent, .social-feed-panel iframe, .clients-teaser-link,
+  .fundraising, .fundraising-scene, .sound-example-grid article, .cookie-notice) {
+  border-radius: var(--art-radius);
+}
+
+:where(.fundraising-mockup, .fundraising-gallery, .sound-example-poster) img,
+.cms-image img[data-fit="contain"] {
+  border-radius: var(--art-radius);
 }
 
 .featured-project h3 span,
@@ -341,6 +352,7 @@ h1, h2, h3, h4, h5, h6 {
   :is(.cms-image, .clients-teaser-art, .service-art, .belief-art, .contact-art) img,
   .reference-art,
   .fundraising-theme-icon,
+  .fundraising-christmas-art,
   :is(.fundraising-mockup, .sound-example-poster, .fundraising-gallery) img,
   .featured-project h3 span,
   .clients-teaser-copy .pill > span {
@@ -375,13 +387,18 @@ h1, h2, h3, h4, h5, h6 {
     transform: scale(1.035);
   }
 
+  .fundraising-mockup:hover .fundraising-christmas-art,
+  .fundraising-mockup:hover > img {
+    transform: scale(1.025);
+  }
+
   .fundraising-themes button:hover .fundraising-theme-icon {
     transform: scale(1.075);
   }
 
   .cms-image:hover img[data-fit="contain"],
   :is(.work-grid, .insights-grid) article:hover .reference-art,
-  :is(.fundraising-mockup, .sound-example-poster):hover img,
+  .sound-example-poster:hover img,
   .fundraising-gallery figure:hover img {
     transform: scale(.97);
   }
@@ -406,7 +423,7 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   .sabocon-site {
-    --sabocon-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8' fill='%23111111'/%3E%3Ccircle cx='12' cy='12' r='6.75' fill='%23ffffff'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23ff5100'/%3E%3C/svg%3E") 12 12;
+    --sabocon-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6.75' fill='%23f3f1eb'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23ff5100'/%3E%3C/svg%3E") 12 12;
     cursor: var(--sabocon-cursor), auto;
   }
 
@@ -480,7 +497,8 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
 }
 
-.fundraising-actions .pill {
+.fundraising-actions .pill,
+.fundraising-links .pill {
   border: 0;
   min-height: 44px;
   white-space: normal;
@@ -489,16 +507,12 @@ h1, h2, h3, h4, h5, h6 {
 .fundraising-actions button[aria-disabled="true"] {
   opacity: .65;
   cursor: default;
+  background: var(--orange);
+  color: var(--ink);
 }
 
-.fundraising-reset {
-  min-height: 44px;
-  padding: 0 8px;
-  background: transparent;
-  color: inherit;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: .18em;
+:is(.fundraising-actions, .fundraising-links) .pill:focus-visible {
+  outline-color: var(--paper);
 }
 
 .fundraising-links {
@@ -507,46 +521,42 @@ h1, h2, h3, h4, h5, h6 {
   margin: 16px 0 0;
 }
 
-.fundraising-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
 .fundraising-scene {
   display: grid;
   justify-items: center;
   gap: 10px;
-  padding: clamp(16px, 3vw, 36px);
+  padding: 0 0 clamp(16px, 3vw, 36px);
+  overflow: hidden;
   color: var(--ink);
   background: var(--paper);
 }
 
-.fundraising-tree {
+.fundraising-christmas-art {
   position: relative;
-  width: min(100%, 260px);
-  aspect-ratio: 1;
 }
 
-.fundraising-tree-shape {
-  position: absolute;
-  inset: 0 6%;
-  background: var(--ink);
-  clip-path: polygon(50% 5%, 72% 34%, 64% 34%, 84% 59%, 73% 59%, 97% 86%, 57% 86%, 57% 97%, 43% 97%, 43% 86%, 3% 86%, 27% 59%, 16% 59%, 36% 34%, 28% 34%);
+.fundraising-mockup {
+  width: 100%;
+  overflow: hidden;
+}
+
+.fundraising-mockup img {
+  border-radius: 0;
 }
 
 .fundraising-ornament {
   position: absolute;
   top: var(--y);
   left: var(--x);
-  width: clamp(12px, 2vw, 24px);
+  width: 3%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--orange);
   translate: -50% -50%;
+}
+
+.fundraising-ornament[data-starter="light"] {
+  background: var(--paper);
 }
 
 .fundraising-progress {
@@ -565,7 +575,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fundraising-ornament {
+  .fundraising-ornament:not([data-starter]) {
     animation: fundraising-ornament-in .26s ease-out both;
   }
 
@@ -583,31 +593,6 @@ h1, h2, h3, h4, h5, h6 {
   .fundraising .fundraising-copy,
   .fundraising .fundraising-scene {
     min-width: 0;
-  }
-}
-
-.fundraising-contact {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 28px;
-  margin-top: 12px;
-  color: #ff9a68;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-
-.fundraising-tree-grow {
-  position: absolute;
-  inset: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .fundraising-tree-grow {
-    scale: var(--tree-scale);
-    transform-origin: center bottom;
-    transition: scale .28s ease-out;
   }
 }
 
@@ -662,12 +647,15 @@ h1, h2, h3, h4, h5, h6 {
 
 .project-finder-result {
   min-width: 0;
+  border-radius: var(--art-radius);
+  overflow: hidden;
   background: var(--ink);
   color: var(--paper);
 }
 
 .project-finder-result .cms-image {
   aspect-ratio: 16 / 9;
+  border-radius: 0;
 }
 
 .project-finder-details {
@@ -798,10 +786,6 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
-.fundraising-mockup {
-  width: min(100%, 400px);
-}
-
 :is(.fundraising-mockup, .sound-example-poster) img {
   display: block;
   width: 100%;
@@ -850,6 +834,18 @@ h1, h2, h3, h4, h5, h6 {
 .fundraising-gallery figcaption {
   margin-top: 8px;
   font-size: .875rem;
+}
+
+.fundraising-tree-link {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+  white-space: normal;
+}
+
+.fundraising-tree-link:focus-visible {
+  outline-color: var(--paper);
 }
 
 .sound-example-intro {
